@@ -2,18 +2,51 @@
 @import "tw-animate-css";
 @import "./comwit-tokens.css";
 
-/* Project theme: override comwit-tokens.css L0 values here, without editing components.
+/* 사이트 테마. 옅은 삼나무, 먹, 초밥의 붉은색 한 점뿐이다.
+   아래 값을 바꾸면 사이트와 관리자 전체가 바뀐다. 전역 요소 규칙은 @layer base 안에 둔다. */
+:root {
+  --canvas: #f4eadc; /* 삼나무 */
+  --canvas-raised: #faf4ea;
+  --canvas-overlay: #faf4ea;
+  --surface-subtle: #ecdfcd;
+  --fill: #e6d7c2;
+  --fill-strong: #d8c5ab;
 
-   :root {
-     --brand: #0b68ba;         Buttons, links, focus, and selection
-     --brand-strong: #08528f;  Hover
-     --radius-scale: 0.6;     Scale all radii
-   }
+  --ink: #211c18; /* 먹 */
+  --ink-soft: #51473d;
+  --ink-muted: #6e6153;
+  --ink-subtle: #a0917f;
 
-   Put global element rules (button, h1, etc.) in @layer base. Unlayered rules
-   override Tailwind utilities and silently alter press states, focus rings, and fonts. */
+  --line: #dccbb4;
+  --line-strong: #b5a28a;
+
+  --brand: #211c18;
+  --brand-strong: #40372f;
+  --brand-ink: #211c18;
+  --brand-surface: #ecdfcd;
+
+  --vermilion: #a62b1f; /* 초밥 한 점. 바뀌는 코스와 알레르기에만 쓴다 */
+  --wood: #ecdcc4; /* 카운터 사진과 이어지는 색 */
+
+  --text-scale: 1.02;
+  --radius: 2px;
+  --card-radius: 2px;
+  --pill-radius: 2px;
+}
+
+@theme inline {
+  --font-latin: "EB Garamond Variable", var(--font-sans);
+  --font-myeong: "Diphylleia", "EB Garamond Variable", serif;
+  --color-vermilion: var(--vermilion);
+  --color-wood: var(--wood);
+}
 
 @layer base {
+  /* 한글이 낱말 가운데에서 끊기지 않게 한다. */
+  body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
   /* Always reserve the page scrollbar's space so layouts keep the same width whether or
      not the page scrolls. Dialog scroll locks (react-remove-scroll) add a margin equal to
      the scrollbar width; the gutter already holds that space, so cancel the margin.
@@ -23,5 +56,291 @@
   }
   html body[data-scroll-locked] {
     margin-right: 0 !important;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* 이름과 차례를 적는 아주 작은 세리프 */
+  .latin {
+    font-family: var(--font-latin);
+    font-weight: 500;
+    font-variant-numeric: lining-nums;
+    letter-spacing: 0.01em;
+  }
+  /* 한글 제목과 세로로 서는 한 줄 */
+  .myeong {
+    font-family: var(--font-myeong);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  /* 첫 화면. 휴대폰은 카운터가 세로로 서서 받침이 오른쪽에 아래로 이어지고, 넓은 화면은 아래 3분의 1에 옆으로 놓인다.
+     높이에서 아래 막대(3.5rem)를 빼고, 낮은 화면에서는 가장 작은 높이를 지켜 아래로 길어진다. */
+  .hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 52%;
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: max(100svh - 3.5rem, 28rem);
+    overflow: hidden;
+    background: var(--wood);
+  }
+  .hero > picture {
+    position: absolute;
+    inset: 0;
+  }
+  .hero-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 45% 30%;
+  }
+  .hero-line {
+    position: relative;
+    align-self: end;
+    justify-self: start;
+    margin: 0 0 0.75rem 1.25rem;
+    font-size: 1.375rem;
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+  }
+  .hero .hero-rail {
+    --piece: min(8.5rem, 34vw);
+    position: relative;
+    grid-template-rows: repeat(var(--seats), minmax(2rem, 1fr));
+    align-self: stretch;
+    margin: 3.5rem 1rem 0.25rem 0;
+  }
+  .hero-bar {
+    position: relative;
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0 0.75rem;
+    padding: 0 1.25rem 1rem;
+  }
+  @media (max-width: 767px) and (max-height: 640px) {
+    .hero-line {
+      font-size: 1.125rem;
+    }
+  }
+  @media (min-width: 768px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) auto auto;
+      height: max(100svh, 38rem);
+    }
+    .hero-photo {
+      object-position: 50% 50%;
+    }
+    .hero-line {
+      align-self: start;
+      justify-self: end;
+      margin: 6.5rem 2.5rem 0 0;
+      font-size: clamp(1.625rem, 2.4vw, 2.375rem);
+    }
+    .hero .hero-rail {
+      grid-template-rows: minmax(0, 1fr);
+      height: clamp(12rem, 33svh, 20rem);
+      margin: 0 1.5rem;
+    }
+    .hero-bar {
+      display: flex;
+      gap: 2.5rem;
+      padding: 0.5rem 2.5rem 1.75rem;
+    }
+  }
+
+  /* 카운터의 자리. 휴대폰은 위에서 아래로, 넓은 화면은 왼쪽에서 오른쪽으로 센다. */
+  .wood {
+    overflow: clip; /* 젓가락이 옆으로 빠질 때 화면이 넓어지지 않게 한다 */
+    background: var(--wood) url("/counter/wood.webp") center / cover;
+  }
+  .seat-rail {
+    --piece: 10rem; /* 휴대폰에서 젓가락 길이 */
+    display: grid;
+    grid-template-rows: repeat(var(--seats), minmax(2.5rem, 1fr));
+  }
+  .seat-rail > li {
+    min-height: 0;
+  }
+  .seat-rail > li[data-gap] {
+    padding-bottom: 1.25rem;
+  }
+  .step-rail {
+    grid-template-rows: repeat(var(--seats), 3.25rem);
+  }
+  .seat {
+    scroll-margin-block: 1rem 7rem; /* 아래에 붙은 막대 뒤로 들어가지 않게 한다 */
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+  .seat:is(div),
+  .seat[data-state="taken"] {
+    cursor: default;
+  }
+  .seat-number,
+  .seat-note {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .seat-number {
+    left: 0;
+    font-family: var(--font-latin);
+    font-size: 1rem;
+    line-height: 1;
+    color: var(--ink-soft);
+  }
+  .seat[data-state="taken"] .seat-number {
+    color: var(--ink-subtle);
+  }
+  .seat[data-state="picked"] .seat-number {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .seat-note {
+    left: 1.75rem;
+    max-width: calc(100% - var(--piece) - 5.5rem);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    text-align: left;
+    color: var(--ink-soft);
+  }
+  .seat-piece {
+    position: absolute;
+    top: 50%;
+    max-width: none;
+    pointer-events: none;
+    transition:
+      transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.35s ease;
+  }
+  .seat-rest {
+    right: calc(var(--piece) * 0.8);
+    height: 1.75rem;
+    transform: translateY(-50%);
+    filter: drop-shadow(1px 3px 2px rgb(84 58 30 / 0.35));
+  }
+  .seat-sticks {
+    right: 0;
+    width: var(--piece);
+    transform: translateY(-50%);
+    filter: drop-shadow(2px 5px 3px rgb(84 58 30 / 0.38));
+    transition-delay: calc(var(--turn) * 35ms);
+  }
+  .seat[data-state="taken"] .seat-sticks {
+    opacity: 0;
+    transform: translate(2.5rem, -50%);
+  }
+  .seat-nigiri {
+    right: calc(var(--piece) * 0.8 + 1.125rem);
+    height: 1.4375rem;
+    opacity: 0;
+    transform: translateY(-50%) scale(1.25);
+    filter: drop-shadow(1px 4px 3px rgb(84 58 30 / 0.4));
+  }
+  .seat[data-state="picked"] .seat-nigiri {
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+  @media (min-width: 768px) {
+    .seat-rail {
+      grid-template-rows: minmax(0, 1fr);
+      grid-template-columns: repeat(var(--seats), minmax(0, 1fr));
+    }
+    .step-rail {
+      height: clamp(15rem, 36svh, 21rem);
+    }
+    .seat-rail > li[data-gap] {
+      padding-right: 2.5rem;
+      padding-bottom: 0;
+    }
+    .seat {
+      container-type: size;
+    }
+    .seat-number {
+      top: auto;
+      bottom: 0;
+      left: 50%;
+      font-size: 1.0625rem;
+      transform: translateX(-50%);
+    }
+    .seat-piece {
+      right: auto;
+      left: 50%;
+    }
+    .seat-rest {
+      top: 26cqh;
+      width: min(3.5rem, 62cqw);
+      height: auto;
+      transform: translateX(-50%);
+    }
+    .seat-sticks {
+      top: 18cqh;
+      width: auto;
+      height: 70cqh;
+      transform: translateX(-50%);
+    }
+    .seat[data-state="taken"] .seat-sticks {
+      transform: translate(-50%, 1.5rem);
+    }
+    .seat[data-state="free"]:hover .seat-sticks {
+      transform: translate(-50%, -0.5rem);
+    }
+    .seat-nigiri {
+      top: 0;
+      height: auto;
+      width: min(4.5rem, 72cqw);
+      transform: translateX(-50%) scale(1.25);
+    }
+    .seat[data-state="picked"] .seat-nigiri {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* 이어 붙인 코스 */
+  .course-board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .course-board-compact {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (min-width: 640px) {
+    .course-board {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .course-board {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+  /* 막은 자리. 가는 빗금 */
+  .hatch {
+    background: repeating-linear-gradient(135deg, var(--line-strong) 0 1px, transparent 1px 6px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .seat-piece {
+      transition-duration: 1ms;
+      transition-delay: 0s;
+    }
   }
 }

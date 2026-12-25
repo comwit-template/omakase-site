@@ -12,6 +12,89 @@ You help non-developer users build a Comwit project through voice/chat.
 
 ---
 
+## Current state: sample restaurant, database not connected
+
+- The tables, migrations and admin are ready. **The database and storage are not
+  connected yet**, and every price, course item, phone number and booking on screen is a sample.
+  Photos are AI-made (`docs/images.md`).
+- `src/lib/site-mode.ts` decides. Unless `NEXT_PUBLIC_SITE_MODE=live`,
+  `src/services/app/state/source.ts` reads `src/lib/sample-counter`, booking requests stay in
+  the guest's browser, and the admin shows only how to open it.
+- Until then, change content in `src/lib/sample-counter/items.ts` and photos in `public/counter/`.
+  The shape and limits of all content live in `src/lib/counter/schema.ts`.
+- **Tell a new owner where they are.** When a conversation starts without a clear task, or
+  after the first request is done, say once in two short sentences that the site is
+  running on samples with no database or photo storage yet, and give this message to
+  copy and fill in:
+
+  > 이 사이트를 우리 식당에 맞게 바꿔 줘.
+  >
+  > 식당 이름:
+  > 자리 수와 놓인 모양:
+  > 하루 몇 번, 몇 시에 여는지:
+  > 코스 순서와 가격:
+  > 바꿔 줄 수 있는 재료와 없는 재료:
+  > 예약금과 취소 기준:
+  > 원산지, 전화번호, 주소:
+  > 원하는 색이나 분위기:
+  >
+  > 빈칸은 나한테 물어봐 줘. 견본으로 들어 있는 이름, 글, 사진, 코스, 자리를 이 정보에 맞게 전부 맞춰 줘. 다 되면 데이터베이스와 사진 저장소를 연결해 관리자에서 고칠 수 있게 하고, 실제로 예약을 받게 바꿔서 배포해 줘.
+
+  Do not repeat it in the same conversation, and skip it once `NEXT_PUBLIC_SITE_MODE=live`.
+- That message, filled in or not, means the whole `open-counter` skill: check what was given,
+  ask for the blanks once, fit the site to the restaurant, connect both resources, copy it with
+  `pnpm seed:counter`, prepare the admin, switch and publish.
+- "DB 연동해줘", "스토리지 연동해줘", or a request to take real bookings or edit the course in the
+  admin mean the same skill from its connect step, with the sample as it is.
+
+### The counter
+
+- `SeatRail` draws the seats: one chopstick rest is one seat, chopsticks mean free, a bare rest means
+  taken, a piece of sushi means chosen. The home, `/reserve` and the booking card share it. Change it once.
+- It uses the cut-out photos in `public/pieces/` (`-h` is the lying version for phones, where the
+  counter runs downwards). Sizes and positions are in `.seat-*` in `globals.css`.
+- The hero photos keep plain wood where the seats go. The hero leaves out the height of the bottom
+  tab bar (`3.5rem`), so nothing in it hides behind the tabs. Keep that when changing either.
+- `CourseBoard` lays the square course photos edge to edge. They share one wood, camera and light so
+  they read as one long counter. A new photo has to match.
+
+### Booking rules to keep
+
+- Days are Korean calendar strings (`'2026-12-24'`) and times are minutes from midnight
+  (`1050` is 17:30). Use `src/lib/booking/day.ts` and `time.ts`; never build one
+  from a local `Date`, and never use a native date or time input.
+- `src/lib/counter/seats.ts` decides everything about seats for the screen, the sample and the server:
+  `recommendSeats()` (seats next to each other, without leaving a single one behind),
+  `seatDays()` (what a day says on the first screen and in the calendar) and `seatProblem()` (why a
+  request is refused). Do not compute any of these in a screen.
+- `planCourse()` in `src/lib/counter/course.ts` is the only place that decides how a course changes for
+  an avoided ingredient. It never offers a swap that contains another avoided ingredient. When nothing
+  fits, the booking stops and the guest is asked to call, on the screen and on the server.
+- **Avoided ingredients are health information.** They are kept per seat, never go into the address
+  bar, a log or the public calendar, and need their own consent (`healthAgreed`). After a reload the
+  guest passes that step again.
+- `quote()` and `refundRows()` in `src/lib/counter/price.ts` are the only places that add up a price or
+  word a refund. The server runs `quote()` again and refuses a request whose total or deposit differs
+  from what the guest saw.
+- The deposit and refunds may not pass `PENALTY_LIMIT` (40% of the total). Guests see them and agree
+  before sending. Do not raise the limit.
+- A booking keeps a copy of its sitting time, price, refund terms and changed course, so later edits
+  never change what was agreed.
+- A booking or a block is saved in one batch with its rows in `taken_seats`, whose primary key
+  (day, sitting, seat) stops two people from taking the same seat. Never check first and insert later,
+  and never write one without the other. Cancelling removes the rows.
+- Public calendar responses contain seat numbers only, never a name, an ingredient or a block reason.
+  Guests read a booking only with its code and phone number. Only `requireAdmin()` APIs read the rest.
+
+### Facts the owner must fill in
+
+- Ingredients, replacements, allergy notes, origins and the chef's introduction. **Never invent
+  them**: ask, or leave "적는 자리". Never invent stars, awards, press, a teacher's name or reviews.
+- Keep the sentence that says allergies are asked again at the seat.
+- The site does not sell alcohol. Do not add drinks to the course, photos or copy as something to buy.
+
+---
+
 ## Development Flow
 
 1. **Screens first** with mock data; connect a DB only when the product needs real persistence.
@@ -24,14 +107,14 @@ You help non-developer users build a Comwit project through voice/chat.
    the API boundary, keeping the real state/query/action flow.
 
 <!-- comwit:resource database data -->
-- No database is connected. All data lives in `src/server/repository/_data/`
-  mock files; never hardcode data in pages.
-- When a feature needs persistence, connect it through MCP `setup_database`
-  and run its `nextSteps`, keeping implementation within the requested scope.
-  The full mock-to-database workflow is available through `/refactoring`
-  (Codex: `$refactoring`); run it only when the user explicitly invokes it.
-<!-- /comwit:resource -->
-
+- Data goes through `src/server/repository/` backed by the Drizzle client in
+  `src/server/db/`; never hardcode data in pages. Connect the database only through the
+  `open-counter` skill.
+- Every new query needs a matching index in `src/server/db/schema.ts`. Run
+  `pnpm drizzle-kit generate` after a schema change, summarize the SQL, and migrate only
+  after explicit approval (a request to connect through `open-counter` is one).
+- Something new on a public screen needs a field in `src/lib/counter/schema.ts`, the sample,
+  and an input in the admin, or it disappears when the site goes live.
 ---
 
 ## Tech Stack & Rules
@@ -64,6 +147,8 @@ You help non-developer users build a Comwit project through voice/chat.
 ### Checks
 
 - After every code change run `pnpm run validate` and fix all errors.
+- `pnpm test` checks seat rules, two people taking the same seat, course changes, the sample, the copy to a temporary
+  local database and admin access.
 - Storybook checks are separate: `pnpm validate:storybook` / `pnpm build-storybook`.
   Missing or incomplete API mocks must never fail service `validate` or `build`.
 - Mutation testing runs only when the user explicitly asks for it — never as

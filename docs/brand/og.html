@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- 공유 이미지의 원본. 이름과 글을 고친 뒤 1200×630 화면으로 열어 찍어서 public/og.png 에 저장한다. -->
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/eb-garamond/wght.css" />
+<link rel="stylesheet" href="../../node_modules/@fontsource/diphylleia/400.css" />
+<style>
+  body {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    margin: 0;
+    overflow: hidden;
+    background: url("../../public/counter/hero.webp") 50% 45% / cover;
+    color: #211c18;
+  }
+  h1 {
+    position: absolute;
+    top: 44px;
+    left: 52px;
+    margin: 0;
+    font: 500 34px/1 "EB Garamond Variable", serif;
+  }
+  p {
+    position: absolute;
+    top: 46px;
+    right: 48px;
+    margin: 0;
+    font: 400 29px/1.2 "Diphylleia", serif;
+    letter-spacing: 0.06em;
+    writing-mode: vertical-rl;
+  }
+  .seat {
+    position: absolute;
+    bottom: 40px;
+    width: 0;
+  }
+  .seat img {
+    position: absolute;
+    bottom: 0;
+    transform: translateX(-50%);
+    filter: drop-shadow(2px 5px 3px rgb(84 58 30 / 0.38));
+  }
+  .seat img:first-child {
+    bottom: 148px;
+    width: 54px;
+  }
+  .seat img + img {
+    height: 190px;
+  }
+</style>
+<h1>Pale Cedar</h1>
+<p>여덟 자리, 저녁 두 번</p>
+<script>
+  for (let seat = 0; seat < 8; seat++) {
+    const taken = seat === 2 || seat === 3
+    document.write(`<div class="seat" style="left:${90 + seat * 145.7}px"><img src="../../public/pieces/rest.webp">${taken ? "" : '<img src="../../public/pieces/sticks.webp">'}</div>`)
+  }
+</script>
