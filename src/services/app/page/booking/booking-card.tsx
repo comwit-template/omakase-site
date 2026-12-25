@@ -51,7 +51,7 @@ export function BookingCard({ booking: item, counter }: { booking: Booking; coun
             ) : null}
             {live ? null : <Button asChild className="h-12 px-5"><Link href="/reserve">다시 예약하기</Link></Button>}
           </div>
-          {item.status === 'confirmed' ? <p className="mt-4 text-label text-muted-foreground">자리를 바꾸거나 취소하려면 <a href={`tel:${counter.contact.phone}`} className="tabular-nums underline underline-offset-4">{counter.contact.phone}</a>로 전화해 주세요.</p> : null}
+          {item.status === 'confirmed' ? <p className="mt-4 text-label text-muted-foreground">자리를 바꾸거나 취소하려면 <a href={`tel:${counter.contact.phone}`} className="tabular-nums underline underline-offset-4">{counter.contact.phone}</a>번으로 전화해 주세요.</p> : null}
         </div>
         <aside className="self-start">
           <QuoteLines lines={item.lines} total={item.total} deposit={item.deposit} />

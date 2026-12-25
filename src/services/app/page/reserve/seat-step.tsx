@@ -38,7 +38,8 @@ export function SeatStep({ counter, draft }: { counter: Counter; draft: Draft })
     setFull(false)
     go({ day: today!.day, part: part!.sitting.id, seats: more ? [...seats, seat].sort((a, b) => a - b) : seats.filter((other) => other !== seat) })
   }
-  const about = notes.filter(({ seat }) => seats.includes(seat))
+  /** 같은 설명은 한 번만 적는다. */
+  const about = Map.groupBy(notes.filter(({ seat }) => seats.includes(seat)), ({ text }) => text)
 
   return (
     <div className={cn(container, 'grid gap-x-14 gap-y-10 pt-5 md:pt-8 lg:grid-cols-[23rem_minmax(0,1fr)] xl:grid-cols-[25rem_minmax(0,1fr)]')}>
@@ -81,11 +82,11 @@ export function SeatStep({ counter, draft }: { counter: Counter; draft: Draft })
                   <p>{seatCount(short)}가 나란히 남은 곳이 없어요.</p>
                   {place ? <Button type="button" variant="outline" className="mt-3 h-auto min-h-12 bg-transparent px-4 py-2 text-left text-body font-normal whitespace-normal" onClick={() => { clear(); go({ day: place.day, part: place.part, seats: place.seats }) }}>{dayLabel(place.day)} {place.name}에는 {seatLabel(place.seats)}이 나란히 비었어요</Button> : null}
                 </>
-              ) : full ? `한 번에 ${party}명까지 예약할 수 있어요. 더 많은 분이 오시면 ${counter.contact.phone}로 전화해 주세요.`
+              ) : full ? `한 번에 ${party}명까지 예약할 수 있어요. 더 많은 분이 오시면 ${counter.contact.phone}번으로 전화해 주세요.`
                 : lost.length ? `${seatLabel(lost)}은 그 사이 찼어요. 다른 자리를 골라 주세요.`
                 : !seats.length ? '인원을 누르면 떨어지지 않는 자리를 골라 드려요. 젓가락을 눌러 직접 고르셔도 돼요.'
                 : !together ? '떨어진 자리예요. 나란히 앉으시려면 인원을 다시 눌러 주세요.'
-                : about.length ? about.map(({ seat, text }) => `${seat}번은 ${text}예요.`).join(' ') : `${seatLabel(seats)} 자리예요.`}
+                : [...about].map(([text, list]) => `${seatLabel(list.map(({ seat }) => seat))}: ${text}`).join(', ')}
             </div>
           </>
         ) : days ? <p className="text-body text-muted-foreground">{today ? `${dayLabel(today.day)}은 ${DAY_NOTE[today.state]}이에요. 다른 날을 골라 주세요.` : '지금은 비어 있는 날이 없어요.'}</p> : null}

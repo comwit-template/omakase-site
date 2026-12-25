@@ -25,7 +25,7 @@ export default function GuidePage() {
     ] },
     { title: '날것과 알레르기', rows: [{ title: '날것', text: caution.raw }, { title: '알레르기', text: caution.allergy }] },
     { title: '오신 날', rows: guides },
-    { title: '여럿이 오시면', rows: [{ title: `${seats.party}명이 넘으면`, text: `${contact.phone}로 전화해 주세요. 카운터를 통째로 쓰시는 것도 전화로 정해요.` }] },
+    { title: '여럿이 오시면', rows: [{ title: `${seats.party}명이 넘으면`, text: `${contact.phone}번으로 전화해 주세요. 카운터를 통째로 쓰시는 것도 전화로 정해요.` }] },
     { title: '원산지', rows: origins.map(({ name, value }) => ({ title: name, text: value })) },
   ].filter(({ rows }) => rows.length)
   return (

@@ -35,7 +35,7 @@ export function AvoidStep({ counter, seats, avoid, onChange }: { counter: Counte
             </div>
           ) : null}
           <AvoidPicker key={seat} course={course} value={mine} onChange={(ids) => onChange({ ...avoid, [seat]: ids })} />
-          <AvoidResult course={course} avoid={mine} phone={contact.phone} className="mt-5" />
+          <AvoidResult course={course} avoid={mine} phone={contact.phone} booking className="mt-5" />
         </div>
       </div>
       <CourseBoard course={course} avoid={mine} compact className="mt-8 md:mt-12" />
