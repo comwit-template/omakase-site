@@ -32,7 +32,7 @@ export function Footer({ counter }: { counter: Counter }) {
             ))}
           </ul>
         </nav>
-        {sampleSite ? <p className="text-caption text-muted-foreground lg:col-span-2">견본 사이트예요. 식당과 예약 현황은 가상이고 사진은 AI로 만들었어요.</p> : null}
+        {sampleSite ? <p className="text-caption text-muted-foreground lg:col-span-2">예약 체험용입니다. 실제 예약이나 결제는 진행하지 않습니다.</p> : null}
       </div>
     </footer>
   )

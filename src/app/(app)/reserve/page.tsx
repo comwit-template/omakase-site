@@ -3,7 +3,7 @@ import { buildMetadata } from "@/lib/seo";
 import { PageBones } from "@/services/app/_components";
 import Reserve from "@/services/app/page/reserve";
 
-export const metadata = buildMetadata({ title: "자리 예약", description: "날짜와 부를 고르고 카운터에서 앉을 자리를 직접 누르세요. 못 먹는 재료도 자리마다 알릴 수 있어요.", path: "/reserve" });
+export const metadata = buildMetadata({ title: "자리 예약", description: "날짜와 시간에 맞춰 나란히 앉을 자리를 찾고 좌석별로 대체 메뉴를 확인할 수 있습니다.", path: "/reserve" });
 
 export default function Page() {
   return (

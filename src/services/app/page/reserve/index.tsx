@@ -45,8 +45,8 @@ function ReserveSteps({ view }: { view: CounterView }) {
       name: person.name.trim() ? undefined : '이름을 적어 주세요.',
       phone: phone.success ? undefined : '전화번호를 확인해 주세요.',
       answers: 'error' in read ? read.error : undefined,
-      agreed: person.agreed ? undefined : '동의해야 신청할 수 있어요.',
-      healthAgreed: !careful || person.healthAgreed ? undefined : '동의해야 주방장에게 전할 수 있어요.',
+      agreed: person.agreed ? undefined : '개인정보 수집·이용에 동의해 주세요.',
+      healthAgreed: !careful || person.healthAgreed ? undefined : '선택한 재료에 관한 건강정보 처리에 별도로 동의해 주세요.',
     }
     setErrors(found)
     const first = (['name', 'phone', 'answers', 'agreed', 'healthAgreed'] as const).find((key) => found[key])
@@ -88,7 +88,7 @@ function ReserveSteps({ view }: { view: CounterView }) {
       {step === 'avoid' ? <AvoidStep counter={counter} seats={seats} avoid={avoid} onChange={setAvoid} /> : null}
       {step === 'person' ? <PersonStep person={person} questions={questions} careful={careful} errors={errors} onChange={changePerson} /> : null}
       {step === 'confirm' ? <ConfirmStep view={view} draft={draft} person={person} avoid={mine} error={errors.termsAgreed} onChange={changePerson} /> : null}
-      <NextBar draft={draft} ready={seats.length > 0 && !(step !== 'seat' && stuck)} busy={booking.busy} careful={careful} onNext={next} />
+      <NextBar draft={draft} ready={seats.length > 0 && !(step !== 'seat' && stuck)} busy={booking.busy} onNext={next} />
     </div>
   )
 }

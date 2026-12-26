@@ -17,7 +17,7 @@ export default function CoursePage() {
       <div className={cn(container, 'grid gap-x-10 gap-y-10 pt-8 pb-12 md:pt-16 md:pb-16 lg:grid-cols-12')}>
         <div className="lg:col-span-5">
           <h1 className={display}>{course.name}</h1>
-          <p className="mt-5 text-title-lg font-medium tabular-nums">한 분 {won(course.price)}</p>
+          <p className="mt-5 text-title-lg font-medium tabular-nums">{course.steps.length}가지 · 1인 {won(course.price)}</p>
           {course.text ? <p className="mt-2 max-w-md text-body text-pretty text-soft-foreground">{course.text}</p> : null}
           <Link href="/reserve" className={cn(inkButton, 'mt-8')}>자리 고르기</Link>
         </div>
@@ -31,7 +31,7 @@ export default function CoursePage() {
       <div className={cn(container, 'grid gap-16 pt-20 md:gap-24 md:pt-32')}>
         <Part title="날것과 알레르기"><Rows rows={[{ title: '날것', text: caution.raw }, { title: '알레르기', text: caution.allergy }]} /></Part>
         {origins.length ? <Part title="원산지"><Rows rows={origins.map(({ name, value }) => ({ title: name, text: value }))} /></Part> : null}
-        <Part title="예약금과 취소"><Rows rows={[{ title: '예약금', text: `한 분 ${won(course.deposit)}` }, ...refundRows(course.refunds, course.price)]} /></Part>
+        <Part title="예약금과 취소"><Rows rows={[{ title: '예약금', text: `1인 ${won(course.deposit)}` }, ...refundRows(course.refunds, course.price)]} /></Part>
       </div>
     </div>
   )

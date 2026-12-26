@@ -17,12 +17,12 @@ export function AvoidStep({ counter, seats, avoid, onChange }: { counter: Counte
       <div className={cn(container, 'grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.3fr]')}>
         <div>
           <h1 className={pageTitle}>못 먹는 재료가 있으세요?</h1>
-          <p className="mt-3 max-w-md text-body text-pretty text-soft-foreground">없으면 그대로 넘어가세요. 고르신 것은 주방장에게 전해요.</p>
+          <p className="mt-3 max-w-md text-body text-pretty text-soft-foreground">자리별로 피해야 할 재료를 선택하면 대체 메뉴를 확인할 수 있습니다. 없으면 바로 예약자 정보를 입력해 주세요.</p>
           <Rows rows={[{ title: '날것', text: caution.raw }, { title: '알레르기', text: caution.allergy }]} className="mt-8 max-lg:hidden" />
         </div>
         <div>
           {seats.length > 1 ? (
-            <div role="tablist" aria-label="자리" className="mb-6 flex gap-7 border-b border-border">
+            <div role="tablist" aria-label="자리" className="mb-6 flex flex-wrap gap-x-5 border-b border-border">
               {seats.map((one) => {
                 const on = one === seat
                 const stuck = planCourse(course, avoid[one] ?? []).some(({ state }) => state === 'cannot')

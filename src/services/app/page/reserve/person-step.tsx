@@ -8,6 +8,7 @@ import { Label } from '@/lib/components/ui/label'
 import { TextField } from '@/lib/components/ui/text-field'
 import { Textarea } from '@/lib/components/ui/textarea'
 import type { Question } from '@/lib/counter'
+import { sampleSite } from '@/lib/site-mode'
 import { cn } from '@/lib/utils'
 import { container, pageTitle } from '@/services/app/_components'
 
@@ -19,17 +20,18 @@ export function PersonStep({ person, questions, careful, errors, onChange }: { p
   const answer = (id: string, value: string) => onChange({ answers: { ...person.answers, [id]: value } })
   return (
     <div className={cn(container, 'pt-5 md:pt-8')}>
-      <h1 className={pageTitle}>누구 이름으로 잡을까요?</h1>
+      <h1 className={pageTitle}>예약자 정보</h1>
+      {sampleSite ? <p className="mt-3 max-w-xl text-body text-soft-foreground">예약 체험 중입니다. 실제 개인정보나 건강정보는 입력하지 마세요. 입력 내용은 이 브라우저에만 남습니다.</p> : null}
       <div className="mt-8 max-w-xl space-y-7">
         <div className="grid gap-5 sm:grid-cols-2">
           <div id="person-name">
             <TextField label="이름" required error={errors.name}>
-              <Input value={person.name} maxLength={20} autoComplete="name" onChange={(event) => onChange({ name: event.target.value })} className="h-13 bg-card text-body" />
+              <Input value={person.name} maxLength={20} autoComplete={sampleSite ? 'off' : 'name'} onChange={(event) => onChange({ name: event.target.value })} className="h-13 bg-card text-body" />
             </TextField>
           </div>
           <div id="person-phone">
             <TextField label="전화번호" required error={errors.phone}>
-              <Input type="tel" inputMode="tel" autoComplete="tel" placeholder="010-0000-0000" value={person.phone} onChange={(event) => onChange({ phone: formatPhone(event.target.value) })} className="h-13 bg-card text-body tabular-nums" />
+              <Input type="tel" inputMode="tel" autoComplete={sampleSite ? 'off' : 'tel'} placeholder="010-0000-0000" value={person.phone} onChange={(event) => onChange({ phone: formatPhone(event.target.value) })} className="h-13 bg-card text-body tabular-nums" />
             </TextField>
           </div>
         </div>
@@ -57,12 +59,12 @@ export function PersonStep({ person, questions, careful, errors, onChange }: { p
           )}
           {errors.answers ? <p role="alert" className="text-label text-destructive">{errors.answers}</p> : null}
         </div>
-        <TextField label="미리 하고 싶은 말">
+        <TextField label="요청 사항 (선택)">
           <Textarea value={person.memo} maxLength={300} placeholder="알레르기는 앞 단계에서 골라 주세요."  onChange={(event) => onChange({ memo: event.target.value })} className="min-h-24 bg-card text-body" />
         </TextField>
         <div className="space-y-5 border-t border-border pt-6">
-          <Consent id="agreed" checked={person.agreed} error={errors.agreed} onChange={(agreed) => onChange({ agreed })} title="개인정보 수집과 이용에 동의해요" text="이름과 전화번호를 예약을 확인하고 안내하는 데 쓰고, 다녀가신 뒤 1년이 지나면 지워요. 동의하지 않으면 신청할 수 없어요." />
-          {careful ? <Consent id="healthAgreed" checked={person.healthAgreed} error={errors.healthAgreed} onChange={(healthAgreed) => onChange({ healthAgreed })} title="못 먹는 재료를 주방장에게 전하는 데 동의해요" text="건강에 관한 정보라 따로 여쭤봐요. 코스를 바꾸는 데만 쓰고 예약과 함께 지워요. 동의하지 않으시면 앞 단계에서 고른 재료를 빼 주세요." /> : null}
+          <Consent id="agreed" checked={person.agreed} error={errors.agreed} onChange={(agreed) => onChange({ agreed })} title="개인정보 수집·이용 동의" text={sampleSite ? '체험 내역 조회를 위해 이름과 전화번호를 이 브라우저에 저장합니다.' : '이름과 전화번호는 예약 확인과 안내에 사용하며 방문 1년 후 삭제합니다. 동의하지 않으면 예약을 신청할 수 없습니다.'} />
+          {careful ? <Consent id="healthAgreed" checked={person.healthAgreed} error={errors.healthAgreed} onChange={(healthAgreed) => onChange({ healthAgreed })} title="건강정보 처리 동의 (피해야 할 재료)" text={sampleSite ? '선택한 재료와 대체 메뉴를 이 브라우저에만 저장합니다. 주방장에게 전송하지 않습니다.' : '선택한 재료는 주방장에게 전달해 코스 변경에만 사용하고 예약 정보와 함께 삭제합니다. 동의하지 않으면 앞 단계에서 재료 선택을 해제해 주세요.'} /> : null}
         </div>
       </div>
     </div>

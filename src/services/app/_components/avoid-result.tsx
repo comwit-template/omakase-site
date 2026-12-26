@@ -9,8 +9,8 @@ export function AvoidResult({ course, avoid, phone, booking, className }: { cour
   return (
     <p aria-live="polite" className={cn('min-h-12 text-body text-pretty', !avoid.length && 'text-muted-foreground', className)}>
       {stuck.length ? (
-        <><span className="font-medium text-vermilion">{[...new Set(stuck.flatMap(({ because }) => because))].join(', ')} 없이는 {stuck.length}가지를 낼 수 없어요.</span> 예약하기 전에 <a href={`tel:${phone}`} className="whitespace-nowrap tabular-nums underline underline-offset-4">{phone}</a>번으로 전화해 주세요.</>
-      ) : changed.length ? `${changed.length}가지를 바꿔서 내요.${booking ? '' : ' 예약할 때 자리마다 알려 주시면 주방장에게 전해요.'}` : '고르면 바뀌는 코스가 아래에 표시돼요.'}
+        <><span className="font-medium text-vermilion">{[...new Set(stuck.flatMap(({ because }) => because))].join(', ')} 없이 준비할 수 없는 메뉴가 {stuck.length}가지 있습니다.</span> 예약하기 전에 <a href={`tel:${phone}`} className="whitespace-nowrap tabular-nums underline underline-offset-4">{phone}</a>로 문의해 주세요.</>
+      ) : changed.length ? `${changed.length}가지 메뉴가 바뀝니다.${booking ? '' : ' 예약 시 자리별로 재료를 다시 선택해 주세요.'}` : '피해야 할 재료를 고르면 아래에서 대체 메뉴를 확인할 수 있습니다.'}
     </p>
   )
 }

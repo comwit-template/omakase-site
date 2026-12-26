@@ -32,8 +32,8 @@ export default function SpacePage() {
       <section className={cn(container, 'grid items-end gap-x-10 gap-y-10 pt-24 md:pt-40 lg:grid-cols-12')}>
         {hand ? <Photo image={hand.image} alt="주방장의 손" sizes="(min-width: 1024px) 42vw, 100vw" className="aspect-[4/5] w-full lg:col-span-5" /> : null}
         <div className="lg:col-span-6 lg:col-start-7 lg:pb-6">
-          <h2 className={heading}>주방장 {chef.name}</h2>
-          <p className="mt-4 max-w-lg text-body text-pretty text-soft-foreground">{chef.text}</p>
+          <h2 className={heading}>{chef.name || chef.text ? `주방장 ${chef.name}` : '주방장의 손'}</h2>
+          {chef.text ? <p className="mt-4 max-w-lg text-body text-pretty text-soft-foreground">{chef.text}</p> : null}
           {others.length ? (
             <ul className="mt-12 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5">
               {others.map(({ name, text, image }) => <Tall key={name} name={name} text={text} image={image} />)}

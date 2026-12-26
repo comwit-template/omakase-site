@@ -113,7 +113,7 @@ export const counterSchema = z
     materials: scenes,
     /** 공간. 3:2 */
     places: scenes,
-    chef: z.object({ name: text(20, '주방장 이름'), text: text(300, '주방장 글') }),
+    chef: z.object({ name: optional(20), text: optional(300) }),
     /** 날것과 알레르기 안내. 예약과 이용 안내에 늘 나온다. */
     caution: z.object({ raw: text(300, '날것 안내'), allergy: text(300, '알레르기 안내') }),
     /** 원산지. 확인한 것만 적는다. */

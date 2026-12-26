@@ -16,7 +16,7 @@ export function Before({ counter }: { counter: Counter }) {
       </div>
       <div className="lg:col-span-7">
         <Rows rows={[
-          { title: '예약금', text: `한 분 ${won(course.deposit)}을 먼저 받고, 오신 날 총액에서 빼 드려요.` },
+          { title: '예약금', text: `1인 ${won(course.deposit)}입니다. 방문 당일 식사 금액에서 예약금을 차감합니다.` },
           ...refundRows(course.refunds),
           { title: '날것', text: caution.raw },
           { title: '알레르기', text: caution.allergy },

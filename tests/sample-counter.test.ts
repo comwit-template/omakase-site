@@ -32,8 +32,10 @@ describe('견본', () => {
     for (const image of [counter.location.image, ...counter.places.map(({ image }) => image)]) expect(ratio(image)).toBeCloseTo(3 / 2, 2)
   })
   it.runIf(sample)('원산지와 주방장은 지어내지 않고 채울 자리로 둔다', () => {
-    for (const { value } of counter.origins) expect(value).toContain('적는 자리')
-    expect(counter.chef.text).toContain('넣는 자리')
+    expect(counter.origins).toEqual([])
+    expect(counter.chef).toEqual({ name: '', text: '' })
+    expect(counter.contact.owner).toBe('')
+    expect(counter.contact.businessNumber).toBe('')
   })
   it('예약금과 위약금은 권하는 비율을 넘지 않고, 알레르기는 매장에서 다시 확인한다고 적는다', () => {
     expect(course.deposit / course.price).toBeLessThanOrEqual(PENALTY_LIMIT / 100)

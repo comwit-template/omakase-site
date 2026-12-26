@@ -32,22 +32,22 @@ export const counter: Counter = {
   },
   course: {
     name: '저녁 오마카세',
-    text: '그날 들어온 재료에 따라 순서와 생선이 조금씩 달라져요.',
+    text: '그날 들여온 생선에 따라 메뉴와 순서가 달라질 수 있습니다.',
     price: 160000,
     deposit: 40000,
     steps: [
-      step('egg-custard', '달걀찜', '따뜻한 것부터', ['egg', 'soy'], [{ name: '무 조림', uses: ['soy'] }]),
+      step('egg-custard', '달걀찜', '', ['egg', 'soy'], [{ name: '무 조림', uses: ['soy'] }]),
       step('abalone', '전복찜', '내장 소스를 곁들여요', ['shell', 'soy'], [{ name: '표고 조림', uses: ['soy'] }]),
       step('flounder', '광어', '다시마에 하루 재워요', NIGIRI),
       step('squid', '한치', '잔칼집을 넣어요', ['squid', ...NIGIRI], [{ name: '참돔', uses: NIGIRI }]),
       step('shrimp', '단새우', '세 마리를 겹쳐요', ['crab', ...NIGIRI], [{ name: '가리비', uses: ['shell', ...NIGIRI] }, { name: '참돔', uses: NIGIRI }]),
       step('horse-mackerel', '전갱이', '실파와 생강을 올려요', ['blue', ...NIGIRI], [{ name: '방어', uses: NIGIRI }]),
       step('tuna', '참치 속살', '간장에 잠깐 담가요', NIGIRI),
-      step('tuna-belly', '참치 뱃살', '손의 온기로 녹여요', NIGIRI),
+      step('tuna-belly', '참치 뱃살', '', NIGIRI),
       step('sea-urchin', '성게알', '김이 바삭할 때 드세요', ['uni', 'raw', 'soy'], [{ name: '오이말이', uses: ['soy'] }]),
       step('eel', '붕장어', '한 번 더 구워 내요', ['eel', 'soy'], [{ name: '가지구이', uses: ['soy'] }]),
       step('clam-soup', '조개 맑은 국', '', ['shell'], [{ name: '채소 맑은 국', uses: [] }]),
-      step('egg-cake', '달걀구이', '마지막 한 점', ['egg'], [{ name: '제철 과일', uses: [] }]),
+      step('egg-cake', '달걀구이', '', ['egg'], [{ name: '제철 과일', uses: [] }]),
     ],
     ingredients: [
       { id: 'crab', name: '갑각류', note: '새우, 게', remove: false },
@@ -86,39 +86,33 @@ export const counter: Counter = {
     { name: '들어오는 곳', text: '외투는 문 옆에서 받아 드려요.', image: wide('space-entry') },
     { name: '그릇', text: '흰 그릇과 나무 받침만 써요.', image: wide('space-shelf') },
   ],
-  chef: { name: '홍길동', text: '주방장이 직접 쓴 소개를 넣는 자리예요.' },
+  chef: { name: '', text: '' },
   caution: {
-    raw: '익히지 않은 생선과 조개를 내요. 임신 중이거나 면역이 약한 분, 날것을 피해야 하는 분은 예약하기 전에 전화해 주세요.',
-    allergy: '예약에 적은 재료는 주방장에게 전하고, 오신 날 자리에서 한 번 더 여쭤봐요. 모든 재료를 한 주방에서 다루니 적은 양에도 반응하는 알레르기는 전화로 먼저 말씀해 주세요.',
+    raw: '익히지 않은 생선과 조개를 냅니다. 임신 중이거나 면역이 약한 분, 날것을 피해야 하는 분은 예약하기 전에 전화해 주세요.',
+    allergy: '주방장은 예약 시 알려 주신 재료를 오신 날 자리에서 다시 확인합니다. 모든 재료를 한 주방에서 다룹니다. 소량에도 알레르기 반응이 있다면 예약 전에 전화로 말씀해 주세요.',
   },
-  origins: [
-    { name: '쌀', value: '원산지를 적는 자리' },
-    { name: '광어', value: '원산지를 적는 자리' },
-    { name: '참치', value: '원산지를 적는 자리' },
-    { name: '전복', value: '원산지를 적는 자리' },
-    { name: '붕장어', value: '원산지를 적는 자리' },
-  ],
+  origins: [],
   guides: [
-    { title: '시작 시각', text: '모두 함께 시작해요. 10분 전까지 와 주세요.' },
-    { title: '늦으시면', text: '먼저 나간 것은 다시 내기 어려워요. 늦으실 것 같으면 전화해 주세요.' },
-    { title: '향', text: '진한 향수는 옆자리의 식사를 가릴 수 있어요.' },
-    { title: '마실 것', text: '술과 차는 오신 자리에서만 주문받아요.' },
-    { title: '아이와 함께', text: '한 자리에 한 분씩 같은 코스를 드세요. 함께 오실 아이의 나이를 전화로 말씀해 주세요.' },
+    { title: '도착 시간', text: '모든 손님이 함께 식사를 시작합니다. 시작 10분 전까지 와 주세요.' },
+    { title: '늦으시면', text: '늦으실 때는 전화해 주세요. 이미 내놓은 요리는 다시 준비하기 어렵습니다.' },
+    { title: '향수', text: '옆 손님도 음식 향을 즐길 수 있도록 진한 향수는 피해 주세요.' },
+    { title: '주류와 차', text: '술과 차는 매장에서만 주문할 수 있습니다.' },
+    { title: '아이와 함께', text: '어린이도 한 자리에 한 명씩 같은 코스를 이용합니다. 동반할 아이의 나이를 전화로 알려 주세요.' },
     { title: '사진', text: '소리와 플래시를 끄고 찍어 주세요.' },
   ],
   booking: { lead: 180, months: 2 },
   closures: [{ day: '01-01', name: '새해 첫날' }],
   location: {
-    address: '○○시 ○○구 삼나무길 8, 1층 (견본 주소)',
+    address: '○○시 ○○구 삼나무길 8, 1층',
     mapUrl: '',
     image: wide('location-door'),
     guides: [
-      { title: '지하철', text: '○○역 3번 출구에서 걸어서 6분쯤 걸려요.' },
-      { title: '차', text: '가게 앞에는 세울 수 없어요. 길 건너 공영 주차장을 써 주세요.' },
+      { title: '지하철', text: '○○역 3번 출구에서 도보 약 6분' },
+      { title: '주차', text: '매장 앞에는 주차할 수 없습니다. 길 건너 공영 주차장을 이용해 주세요.' },
       { title: '입구', text: '간판 없이 나무 문만 있어요.' },
     ],
   },
-  contact: { phone: '010-0000-0000', email: '', owner: '홍길동', businessNumber: '000-00-00000' },
+  contact: { phone: '010-0000-0000', email: '', owner: '', businessNumber: '' },
 }
 
 /** 일요일은 쉰다. */
@@ -129,5 +123,5 @@ export const sittings: (SittingInput & { slug: string })[] = [
 ]
 
 export const questions: (QuestionInput & { id: string })[] = [
-  { id: 'occasion', label: '특별한 날인가요?', kind: 'choice', options: ['생일', '기념일', '손님 대접', '그냥 저녁'], required: false },
+  { id: 'occasion', label: '방문 목적 (선택)', kind: 'choice', options: ['생일', '기념일', '손님 대접', '저녁 식사'], required: false },
 ]

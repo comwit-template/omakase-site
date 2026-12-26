@@ -16,7 +16,7 @@ export function QuoteLines({ lines, total, deposit, className }: Quote & { class
         <dd aria-live="polite" className="text-title-lg font-semibold tabular-nums">{won(total)}</dd>
       </div>
       <div className="flex items-baseline justify-between gap-4 pt-1.5 text-label text-soft-foreground">
-        <dt>이 가운데 먼저 내는 예약금</dt>
+        <dt>예약금 (총액에 포함)</dt>
         <dd className="tabular-nums">{won(deposit)}</dd>
       </div>
     </dl>

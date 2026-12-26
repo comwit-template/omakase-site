@@ -14,7 +14,7 @@ export function Tasting({ course, phone }: { course: Course; phone: string }) {
       <div className={cn(container, 'grid gap-x-10 gap-y-8 pb-10 md:pb-14 lg:grid-cols-12')}>
         <div className="lg:col-span-5">
           <h2 className={heading}>{course.name}</h2>
-          <p className="mt-3 text-body text-soft-foreground tabular-nums">{course.steps.length}가지, 한 분 {won(course.price)}</p>
+          <p className="mt-3 text-body text-soft-foreground tabular-nums">{course.steps.length}가지 · 1인 {won(course.price)}</p>
           <Link href="/course" className={cn(textLink, 'mt-2')}>코스 자세히 보기</Link>
         </div>
         <div className="lg:col-span-7">
